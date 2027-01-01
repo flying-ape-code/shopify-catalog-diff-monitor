@@ -1,0 +1,278 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "eventType": {
+        "type": [
+          "string"
+        ],
+        "title": "Event type",
+        "description": "One of new_product, removed_product, price_changed, compare_at_price_changed, back_in_stock, out_of_stock, baseline_created, baseline_product, store_error.",
+        "example": "price_changed"
+      },
+      "store": {
+        "type": [
+          "string"
+        ],
+        "title": "Store",
+        "description": "Normalized hostname of the monitored store.",
+        "example": "www.allbirds.com"
+      },
+      "productId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Product ID",
+        "description": "Shopify product ID.",
+        "example": "7654321098765"
+      },
+      "handle": {
+        "type": [
+          "string"
+        ],
+        "title": "Handle",
+        "description": "Product handle.",
+        "example": "mens-tree-runners"
+      },
+      "title": {
+        "type": [
+          "string"
+        ],
+        "title": "Product title",
+        "description": "Product title.",
+        "example": "Men's Tree Runners"
+      },
+      "vendor": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Vendor",
+        "description": "Product vendor."
+      },
+      "productType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Product type",
+        "description": "Product type."
+      },
+      "url": {
+        "type": [
+          "string"
+        ],
+        "title": "Product URL",
+        "description": "Public product page URL.",
+        "example": "https://www.allbirds.com/products/mens-tree-runners"
+      },
+      "variantId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Variant ID",
+        "description": "Shopify variant ID for variant-level events; null for product-level events."
+      },
+      "variantTitle": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Variant title",
+        "description": "Variant title, e.g. size/color."
+      },
+      "sku": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "SKU",
+        "description": "Variant SKU."
+      },
+      "oldPrice": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Old price",
+        "description": "Variant price in the previous snapshot."
+      },
+      "newPrice": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "New price",
+        "description": "Variant price in the current snapshot."
+      },
+      "priceDelta": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Price delta",
+        "description": "newPrice - oldPrice."
+      },
+      "priceDeltaPct": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Price delta %",
+        "description": "Percentage change relative to oldPrice."
+      },
+      "oldCompareAtPrice": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Old compare-at price",
+        "description": "Compare-at price in the previous snapshot."
+      },
+      "newCompareAtPrice": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "New compare-at price",
+        "description": "Compare-at price in the current snapshot."
+      },
+      "compareAtChange": {
+        "type": [
+          "string"
+        ],
+        "title": "Compare-at change",
+        "description": "sale_started, sale_ended or sale_updated.",
+        "enum": [
+          "sale_started",
+          "sale_ended",
+          "sale_updated"
+        ]
+      },
+      "oldAvailable": {
+        "type": [
+          "boolean"
+        ],
+        "title": "Was available",
+        "description": "Variant availability in the previous snapshot."
+      },
+      "newAvailable": {
+        "type": [
+          "boolean"
+        ],
+        "title": "Is available",
+        "description": "Variant availability in the current snapshot."
+      },
+      "status": {
+        "type": [
+          "string"
+        ],
+        "title": "Store status",
+        "description": "For store_error records: rate_limited, not_shopify or error."
+      },
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Message",
+        "description": "Human-readable detail for store_error records."
+      },
+      "detectedAt": {
+        "type": [
+          "string"
+        ],
+        "title": "Detected at",
+        "description": "ISO 8601 timestamp of detection."
+      }
+    }
+  },
+  "views": {
+    "changes": {
+      "title": "Changes",
+      "transformation": {
+        "fields": [
+          "eventType",
+          "store",
+          "title",
+          "variantTitle",
+          "sku",
+          "oldPrice",
+          "newPrice",
+          "priceDelta",
+          "priceDeltaPct",
+          "compareAtChange",
+          "oldCompareAtPrice",
+          "newCompareAtPrice",
+          "url",
+          "detectedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "eventType": {
+            "label": "Event",
+            "format": "text"
+          },
+          "store": {
+            "label": "Store",
+            "format": "text"
+          },
+          "title": {
+            "label": "Product",
+            "format": "text"
+          },
+          "variantTitle": {
+            "label": "Variant",
+            "format": "text"
+          },
+          "sku": {
+            "label": "SKU",
+            "format": "text"
+          },
+          "oldPrice": {
+            "label": "Old price",
+            "format": "text"
+          },
+          "newPrice": {
+            "label": "New price",
+            "format": "text"
+          },
+          "priceDelta": {
+            "label": "Delta",
+            "format": "number"
+          },
+          "priceDeltaPct": {
+            "label": "Delta %",
+            "format": "number"
+          },
+          "compareAtChange": {
+            "label": "Sale change",
+            "format": "text"
+          },
+          "oldCompareAtPrice": {
+            "label": "Old compare-at",
+            "format": "text"
+          },
+          "newCompareAtPrice": {
+            "label": "New compare-at",
+            "format": "text"
+          },
+          "url": {
+            "label": "URL",
+            "format": "link"
+          },
+          "detectedAt": {
+            "label": "Detected at",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}
