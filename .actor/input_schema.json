@@ -1,0 +1,78 @@
+{
+  "title": "Shopify Catalog, Price & Stock Change Monitor input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "storeUrls": {
+      "title": "Shopify store URLs",
+      "type": "array",
+      "description": "Public Shopify storefront URLs or domains to monitor, e.g. https://www.allbirds.com or gymshark.com. Product URLs are accepted too; only the domain is used. Each store is read from its public /products.json endpoint.",
+      "editor": "stringList",
+      "prefill": [
+        "https://www.allbirds.com"
+      ]
+    },
+    "eventTypes": {
+      "title": "Change types to report",
+      "type": "array",
+      "description": "Leave empty to report every change. Choose a subset to subscribe only to what you care about, e.g. price drops or stock changes. Filtered-out changes are neither emitted nor charged.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "new_product",
+          "removed_product",
+          "price_changed",
+          "price_drop",
+          "price_increase",
+          "compare_at_price_changed",
+          "back_in_stock",
+          "out_of_stock"
+        ]
+      },
+      "default": []
+    },
+    "maxProductsPerStore": {
+      "title": "Max products per store",
+      "type": "integer",
+      "description": "Maximum number of products read per store (250 per page). If a catalog is larger than this, new/removed product events are suppressed for that store to avoid false positives.",
+      "editor": "number",
+      "default": 1000,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "requestDelayMs": {
+      "title": "Delay between pages (ms)",
+      "type": "integer",
+      "description": "Polite delay between consecutive /products.json page requests to the same store.",
+      "editor": "number",
+      "default": 350,
+      "minimum": 0,
+      "maximum": 60000
+    },
+    "snapshotStoreName": {
+      "title": "Snapshot store name",
+      "type": "string",
+      "description": "Name of the key-value store that keeps the last catalog snapshot of each store between runs. Use different names to keep independent monitors (e.g. one per client or schedule).",
+      "editor": "textfield",
+      "default": "shopify-catalog-snapshots"
+    },
+    "emitBaselineProducts": {
+      "title": "Emit full catalog on baseline run",
+      "type": "boolean",
+      "description": "On a store's first run, also write one baseline_product record per product. These records are not charged as changes.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "resetSnapshots": {
+      "title": "Reset snapshots (start a new baseline)",
+      "type": "boolean",
+      "description": "Ignore stored snapshots and save the current catalog as a new baseline for every store in this run.",
+      "editor": "checkbox",
+      "default": false
+    }
+  },
+  "required": [
+    "storeUrls"
+  ]
+}

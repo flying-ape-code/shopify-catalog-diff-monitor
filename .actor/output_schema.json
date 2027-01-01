@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Shopify catalog changes",
+  "description": "Change events and baseline/status records in the default dataset, plus a run summary in the default key-value store.",
+  "properties": {
+    "changes": {
+      "type": "string",
+      "title": "Changes and status records",
+      "description": "Dataset with change events (new_product, removed_product, price_changed, compare_at_price_changed, back_in_stock, out_of_stock), baseline_created records and store_error records.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "RUN_SUMMARY record: stores checked, rate-limited, failed, baselines, changes by type, charged events and whether the max charge limit was reached.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

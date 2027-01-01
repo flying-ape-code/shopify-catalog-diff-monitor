@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "shopify-catalog-diff-monitor",
+  "title": "Shopify Catalog, Price & Stock Change Monitor",
+  "description": "Monitor public Shopify stores for new products, removed products, price changes, sale (compare-at) changes, and back-in-stock / out-of-stock changes. Snapshots persist between scheduled runs. Pay per event.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 512,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

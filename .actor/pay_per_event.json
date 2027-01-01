@@ -1,0 +1,21 @@
+{
+  "_comment": "Pricing manifest for reference only. Apify does not read this file; PPE events and prices are configured in Apify Console > Actor > Publishing > Monetization. Keep this file in sync with that configuration.",
+  "pricingModel": "PAY_PER_EVENT",
+  "primaryEvent": "store-checked",
+  "events": {
+    "store-checked": {
+      "eventTitle": "Store checked",
+      "eventDescription": "Charged once per store whose public catalog was fetched successfully. Stores that are rate-limited, not Shopify, or fail are not charged.",
+      "eventPriceUsd": 0.01
+    },
+    "change-detected": {
+      "eventTitle": "Change detected",
+      "eventDescription": "Charged once per change event written to the dataset. Baseline records are free.",
+      "eventPriceUsd": 0.003
+    }
+  },
+  "syntheticEvents": {
+    "apify-actor-start": "Keep the platform default.",
+    "apify-default-dataset-item": "Remove it, so dataset records are not charged twice."
+  }
+}
